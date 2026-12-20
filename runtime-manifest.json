@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "releaseTag": "v0.4.0-runtime",
+  "releaseUrl": "https://github.com/awesome-os/osmium-browser/releases/tag/v0.4.0-runtime",
+  "lumiShell": "shell/lumi-shell.html",
+  "capElectron": {
+    "repo": "awesome-os/cap-electron",
+    "url": "https://github.com/awesome-os/cap-electron",
+    "package": "@awesome-os/cap-electron",
+    "id": "io.github.awesome-os.cap-electron",
+    "version": "0.0.0-t5f698651.a6393564.8aa131ce.0",
+    "commit": "110dfed2daecc56ac26f984bed427b90a2455edf",
+    "entryPoints": {
+      "main": "src/index.mts",
+      "capability": "src/capability.mts",
+      "cli": "src/cli.mts",
+      "hook": "src/electron-hook.mts"
+    },
+    "triplet": {
+      "abi": "5f698651",
+      "signature": "a6393564",
+      "impl": "8aa131ce"
+    }
+  },
+  "runtimes": {
+    "win32-x64": {
+      "asset": "sectium-runtime-win32-x64.tar.gz",
+      "sizeBytes": 521433587,
+      "sizeMB": 497.28,
+      "sha256": "b595f4b71770c86877d1aa988448d638ddfd59dcb6701c032c9fe1b35a2fbf4e",
+      "url": "https://github.com/awesome-os/osmium-browser/releases/download/v0.4.0-runtime/sectium-runtime-win32-x64.tar.gz",
+      "executable": "sectium.exe"
+    },
+    "linux-x64": {
+      "asset": "sectium-runtime-linux-x64.tar.gz",
+      "sizeBytes": 254728958,
+      "sizeMB": 242.93,
+      "sha256": "a4afdd821c35bb949be310fd07c018e8c2d505f3f149a231c0558827520874c4",
+      "url": "https://github.com/awesome-os/osmium-browser/releases/download/v0.4.0-runtime/sectium-runtime-linux-x64.tar.gz",
+      "executable": "chrome"
+    }
+  }
+}

@@ -1,11 +1,15 @@
 {
   "name": "@awesome-os/osmium-browser",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Standalone cross-platform Sectium Lumi Shell browser launcher & release packager (Windows, Linux, macOS)",
+  "exports": {
+    "./runtime": "./src/runtime.mts"
+  },
   "scripts": {
     "build": "node scripts/build-launcher.mts",
     "package": "node scripts/package-release.mts",
+    "runtime:check": "node src/runtime.mts --check",
     "test": "node --test tests/osmium-browser.test.mts"
   },
   "license": "Apache-2.0"

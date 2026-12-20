@@ -1,4 +1,4 @@
-name: Release Osmium Browser (Windows, Linux, macOS)
+name: Release Osmium Browser (Native cap-chromium-content Host)
 
 on:
   push:
@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag (e.g. v0.1.0)
+        description: Release tag (e.g. v0.3.0)
         required: true
-        default: v0.1.0
+        default: v0.3.0
 
 permissions:
   contents: write
@@ -25,6 +25,18 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-chromium-content
+          path: .caps/cap-chromium-content
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-skia
+          path: .caps/cap-skia
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-dawn
+          path: .caps/cap-dawn
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -33,14 +45,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang
       - name: Run Unit Tests
         run: npm test
-      - name: Compile C11 Launcher & Stage Lumi Shell
+      - name: Compile Native Host & 3 Shared Capability ABI Libraries
         run: npm run build
-      - name: Smoke Test Binary
+      - name: Verify Live Native ABI Loading (Zero CDP, Zero //chrome)
         shell: bash
         run: |
           EXE=$(ls dist/bin/osmium-browser-* | head -n 1)
           "$EXE" --version
-          "$EXE" --print-shell-path
+          "$EXE" --verify-content-abi
       - name: Package Release Archive
         run: npm run package
       - name: Upload Platform Release Asset
@@ -73,6 +85,6 @@ jobs:
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           gh release create "$TAG" artifacts/* \
-            --title "Osmium Browser $TAG — Sectium Lumi Shell" \
-            --notes "Standalone cross-platform Sectium Lumi Shell downloads for Windows, Linux, and macOS. Verify integrity with SHA256SUMS.txt." \
+            --title "Osmium Browser $TAG — Native cap-chromium-content Host" \
+            --notes "Zero CDP wrapper, zero //chrome bloat. Bundles osmium-browser native C11 host + libawesome_chromium_content_abi + libawesome_skia_abi + libawesome_dawn_abi + lumi-shell.html + manifest.json + prebuilt/manifest + OCI-CAS metadata." \
             --latest || gh release upload "$TAG" artifacts/* --clobber

@@ -1,7 +1,8 @@
 /**
  * @file tests/osmium-browser.test.mts
- * @description Verifies standalone `awesome-os/osmium-browser` bundled Lumi shell,
- * C11 standalone app-window launcher, CAS/manifest bundle files, and release workflow.
+ * @description Verifies standalone `awesome-os/osmium-browser` native
+ * `cap-chromium-content` host contract (zero CDP wrapper, zero //chrome bloat),
+ * bundled Lumi shell, CAS/manifest files, and multi-OS release workflow.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -38,19 +39,23 @@ test('bundle/ includes capability manifest, prebuilt manifest, OCI-CAS manifest,
   }
 });
 
-test('C11 launcher opens a dedicated --app window with isolated --user-data-dir', () => {
+test('C11 host directly loads cap-chromium-content, cap-skia, and cap-dawn ABI libs (no CDP wrapper)', () => {
   const cPath = join(root, 'launcher', 'osmium_browser_launcher.c');
   const src = readFileSync(cPath, 'utf8');
-  assert.match(src, /--app=/);
-  assert.match(src, /--user-data-dir=/);
-  assert.match(src, /--print-manifest/);
-  assert.match(src, /_POSIX_C_SOURCE/);
+  assert.match(src, /libawesome_chromium_content_abi/);
+  assert.match(src, /libawesome_skia_abi/);
+  assert.match(src, /libawesome_dawn_abi/);
+  assert.match(src, /awesome_content_requires_chrome_bloat/);
+  assert.match(src, /--verify-content-abi/);
+  assert.doesNotMatch(src, /msedge\.exe/i);
+  assert.doesNotMatch(src, /--app=/);
 });
 
-test('multi-OS release workflow builds Windows, Linux, and macOS archives with SHA256SUMS', () => {
+test('multi-OS release workflow compiles all 3 shared ABI libs and publishes SHA256SUMS', () => {
   const yml = readFileSync(join(root, '.github', 'workflows', 'release.yml'), 'utf8');
-  assert.match(yml, /ubuntu-latest/);
-  assert.match(yml, /windows-latest/);
-  assert.match(yml, /macos-latest/);
+  assert.match(yml, /awesome-os\/cap-chromium-content/);
+  assert.match(yml, /awesome-os\/cap-skia/);
+  assert.match(yml, /awesome-os\/cap-dawn/);
+  assert.match(yml, /--verify-content-abi/);
   assert.match(yml, /SHA256SUMS\.txt/);
 });

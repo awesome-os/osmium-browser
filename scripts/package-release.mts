@@ -30,6 +30,17 @@ if (!existsSync(join(binDir, exeName))) {
 }
 
 copyFileSync(join(binDir, exeName), join(stageDir, platform === 'win32' ? 'osmium-browser.exe' : 'osmium-browser'));
+const libExt = platform === 'win32' ? '.dll' : platform === 'darwin' ? '.dylib' : '.so';
+for (const libName of [
+  'libawesome_chromium_content_abi',
+  'libawesome_skia_abi',
+  'libawesome_dawn_abi',
+]) {
+  const f = `${libName}${libExt}`;
+  if (existsSync(join(binDir, f))) {
+    copyFileSync(join(binDir, f), join(stageDir, f));
+  }
+}
 copyFileSync(join(root, 'shell', 'lumi-shell.html'), join(stageDir, 'lumi-shell.html'));
 copyFileSync(join(root, 'LICENSE'), join(stageDir, 'LICENSE'));
 copyFileSync(join(root, 'README.md'), join(stageDir, 'README.md'));

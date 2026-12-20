@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/osmium-browser",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Standalone cross-platform Sectium Lumi Shell browser launcher & release packager (Windows, Linux, macOS)",
   "scripts": {

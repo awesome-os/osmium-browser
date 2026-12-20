@@ -19,6 +19,18 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-chromium-content
+          path: .caps/cap-chromium-content
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-skia
+          path: .caps/cap-skia
+      - uses: actions/checkout@v4
+        with:
+          repository: awesome-os/cap-dawn
+          path: .caps/cap-dawn
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -27,11 +39,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang
       - name: Run Tests
         run: npm test
-      - name: Compile C11 Launcher
+      - name: Compile Native Host & 3 Shared Capability ABI Libraries
         run: npm run build
-      - name: Smoke Test Binary
+      - name: Verify Live Native ABI Loading
         shell: bash
         run: |
           EXE=$(ls dist/bin/osmium-browser-* | head -n 1)
           "$EXE" --version
-          "$EXE" --print-shell-path
+          "$EXE" --verify-content-abi

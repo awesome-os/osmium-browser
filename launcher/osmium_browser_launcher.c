@@ -10,6 +10,9 @@
  *
  * Copyright 2027 AwesomeOs contributors. Apache-2.0 License.
  */
+#if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
+  #define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

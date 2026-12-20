@@ -37,7 +37,7 @@ function compileSharedLib(name: string, srcPath: string) {
   const flags = [
     '-std=c11',
     '-O3',
-    ...(platform === 'win32' ? ['-Wl,--export-all-symbols'] : ['-fPIC']),
+    ...(platform === 'win32' ? [] : ['-fPIC']),
     '-shared',
     '-Wall',
     '-Wextra',

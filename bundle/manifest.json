@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-sectium-browser",
+  "name": "Awesome-OS Sectium Browser Capability (Lumi TS Shell)",
+  "version": "0.0.0-t776be93c.27ad4658.19f67fea.0",
+  "license": "BSD-3-Clause",
+  "author": "awesome-os",
+  "description": "Sovereign Sectium Browser capability powered by the Lumi TypeScript shell entrypoint (SectiumVirtualFrameShell), AtlasKV local search, and //content-only Chromium bridge (cap-chromium-content).",
+  "kinds": [
+    "browser",
+    "shell",
+    "ui"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO"
+  ],
+  "provides": [
+    "sectium.createShell",
+    "sectium.bridge",
+    "sectium.hostDevices",
+    "sectium.quickLinks",
+    "sectium.renderHtml"
+  ],
+  "requires": [
+    "io.github.awesome-os.cap-chromium-content",
+    "io.github.awesome-os.cap-skia",
+    "io.github.awesome-os.cap-dawn",
+    "io.github.awesome-os.cap-wm"
+  ],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "776be93c",
+    "signature": "27ad4658",
+    "impl": "19f67fea"
+  }
+}

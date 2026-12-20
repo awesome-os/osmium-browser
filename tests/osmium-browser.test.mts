@@ -1,7 +1,7 @@
 /**
  * @file tests/osmium-browser.test.mts
  * @description Verifies standalone `awesome-os/osmium-browser` bundled Lumi shell,
- * C11 launcher sources, inline `<script>` validity, and release metadata.
+ * C11 standalone app-window launcher, CAS/manifest bundle files, and release workflow.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -24,20 +24,31 @@ test('bundled Lumi shell HTML exists and contains valid inline script', () => {
   assert.doesNotThrow(() => new Function(match[1]!));
 });
 
-test('C11 launcher source handles --version, --print-shell-path, and --url', () => {
+test('bundle/ includes capability manifest, prebuilt manifest, OCI-CAS manifest, and assets', () => {
+  for (const rel of [
+    'bundle/manifest.json',
+    'bundle/prebuilt/manifest',
+    'bundle/cas/oci-image-manifest.json',
+    'bundle/assets/lumi.svg',
+    'bundle/assets/lumi-white-dragon.svg',
+    'bundle/assets/atlaskv-search.js',
+    'bundle/assets/tab-layout.js',
+  ]) {
+    assert.ok(existsSync(join(root, rel)), `missing ${rel}`);
+  }
+});
+
+test('C11 launcher opens a dedicated --app window with isolated --user-data-dir', () => {
   const cPath = join(root, 'launcher', 'osmium_browser_launcher.c');
-  assert.ok(existsSync(cPath), 'missing launcher/osmium_browser_launcher.c');
   const src = readFileSync(cPath, 'utf8');
-  assert.match(src, /--version/);
-  assert.match(src, /--print-shell-path/);
-  assert.match(src, /--url/);
-  assert.match(src, /lumi-shell\.html/);
+  assert.match(src, /--app=/);
+  assert.match(src, /--user-data-dir=/);
+  assert.match(src, /--print-manifest/);
+  assert.match(src, /_POSIX_C_SOURCE/);
 });
 
 test('multi-OS release workflow builds Windows, Linux, and macOS archives with SHA256SUMS', () => {
-  const relPath = join(root, '.github', 'workflows', 'release.yml');
-  assert.ok(existsSync(relPath), 'missing release workflow');
-  const yml = readFileSync(relPath, 'utf8');
+  const yml = readFileSync(join(root, '.github', 'workflows', 'release.yml'), 'utf8');
   assert.match(yml, /ubuntu-latest/);
   assert.match(yml, /windows-latest/);
   assert.match(yml, /macos-latest/);

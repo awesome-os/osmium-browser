@@ -2,11 +2,12 @@
 /**
  * @file scripts/package-release.mts
  * @description Packages the compiled native launcher + bundled `lumi-shell.html`
- * + LICENSE + README into `dist/releases/` archives with `SHA256SUMS.txt`.
+ * + `manifest.json` + `prebuilt/manifest` + `cas/oci-image-manifest.json`
+ * + `assets/*` + LICENSE + README into `dist/releases/` archives with `SHA256SUMS.txt`.
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const binDir = join(root, 'dist', 'bin');
 const relDir = join(root, 'dist', 'releases');
 const stageDir = join(root, 'dist', 'stage');
+rmSync(stageDir, { recursive: true, force: true });
 mkdirSync(relDir, { recursive: true });
 mkdirSync(stageDir, { recursive: true });
 
@@ -31,6 +33,11 @@ copyFileSync(join(binDir, exeName), join(stageDir, platform === 'win32' ? 'osmiu
 copyFileSync(join(root, 'shell', 'lumi-shell.html'), join(stageDir, 'lumi-shell.html'));
 copyFileSync(join(root, 'LICENSE'), join(stageDir, 'LICENSE'));
 copyFileSync(join(root, 'README.md'), join(stageDir, 'README.md'));
+
+const bundleDir = join(root, 'bundle');
+if (existsSync(bundleDir)) {
+  cpSync(bundleDir, stageDir, { recursive: true });
+}
 
 const archiveName = platform === 'win32'
   ? `osmium-browser-${platform}-${arch}.zip`

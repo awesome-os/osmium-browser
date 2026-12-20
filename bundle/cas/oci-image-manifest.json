@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "annotations": {
+    "org.opencontainers.image.title": "Awesome-OS Sectium Browser Capability (Lumi TS Shell)",
+    "org.opencontainers.image.version": "0.0.0-t776be93c.27ad4658.19f67fea.0",
+    "org.opencontainers.image.licenses": "Apache-2.0",
+    "org.opencontainers.image.revision": "0000000000000000000000000000000000000000",
+    "io.awesome-os.capability.id": "io.github.awesome-os.cap-sectium-browser",
+    "io.awesome-os.capability.abi": "776be93c",
+    "io.awesome-os.capability.signature": "27ad4658",
+    "io.awesome-os.capability.impl": "19f67fea"
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.awesome-os.capability.layer.v1+json",
+      "digest": "sha256:359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9",
+      "size": 37023,
+      "annotations": {
+        "io.awesome-os.target": "win32_x86_64"
+      }
+    },
+    {
+      "mediaType": "application/vnd.awesome-os.capability.layer.v1+json",
+      "digest": "sha256:359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9",
+      "size": 37023,
+      "annotations": {
+        "io.awesome-os.target": "linux_x86_64"
+      }
+    },
+    {
+      "mediaType": "application/vnd.awesome-os.capability.layer.v1+json",
+      "digest": "sha256:359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9",
+      "size": 37023,
+      "annotations": {
+        "io.awesome-os.target": "linux_aarch64"
+      }
+    },
+    {
+      "mediaType": "application/vnd.awesome-os.capability.layer.v1+json",
+      "digest": "sha256:359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9",
+      "size": 37023,
+      "annotations": {
+        "io.awesome-os.target": "darwin_arm64"
+      }
+    }
+  ]
+}

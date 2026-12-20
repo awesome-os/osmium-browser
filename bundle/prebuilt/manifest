@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-sectium-browser (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t776be93c.27ad4658.19f67fea.0
+abi=776be93c
+signature=27ad4658
+impl=19f67fea
+version=0.0.0-t776be93c.27ad4658.19f67fea.0
+release=https://github.com/awesome-os/cap-sectium-browser/releases/download/v0.0.0-t776be93c.27ad4658.19f67fea.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9
+linux_x86_64=359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9
+linux_aarch64=359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9
+darwin_arm64=359e332d4aee17d6285889469e9d2b5b7757f1a29c3e82ce719b2537887881b9
